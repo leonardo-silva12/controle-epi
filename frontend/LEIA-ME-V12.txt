@@ -1,0 +1,13 @@
+AJUSTE V12 - COMPARATIVO + AUDITORIA
+
+1. Comparativo por funcao
+- Substitui A/B pelos nomes dos colaboradores nos motivos.
+- Renomeia "Itens" para "Ocorrencias".
+- Renomeia "Diferenca A - B" para "Diferenca de custo".
+
+2. Auditoria
+- Desambigua explicitamente a relacao entre retiradas e aceites_epi.
+- A mesma correcao foi aplicada nas telas relacionadas (dossie, substituicao, retirada e documentos), evitando a mesma falha em outros pontos.
+- Melhora a exibicao da mensagem de erro da Auditoria.
+
+Nao ha SQL novo nesta versao.

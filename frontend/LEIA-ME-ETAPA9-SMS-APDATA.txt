@@ -1,0 +1,31 @@
+ETAPA 9 - AJUSTE DO MENU SMS + DECISAO BIOMETRIA APDATA
+
+1. MENU SMS
+- Removido o item "Retiradas" do menu principal do perfil SMS.
+- A rota de Retiradas NAO foi excluida.
+- O SMS continua conseguindo abrir uma retirada a partir do Historico da solicitacao quando precisar consultar o detalhe.
+- Objetivo: retirar redundancia entre Solicitacoes/Historico e Retiradas no perfil gerencial.
+- O Almoxarife continua com Solicitacoes + Retiradas normalmente.
+
+2. BIOMETRIA / APDATA
+- Registrada na documentacao a decisao de arquitetura para producao.
+- Foto do Apdata = fonte principal para provisionar a referencia biometrica, se disponivel.
+- Cadastro presencial pelo Almoxarife = fallback obrigatorio.
+- Ausencia/baixa qualidade da foto ou indisponibilidade da integracao nao pode travar a entrega.
+- A Central nao precisa armazenar/expor a foto original do Apdata; a TI deve encaminha-la ao motor/provedor biometrico e registrar somente referencia/status/origem.
+
+ARQUIVOS ALTERADOS
+- src/components/app-layout.tsx
+- README.md
+- INTEGRACAO-APDATA.md
+- INTEGRACAO-BIOMETRIA.md
+- LEIA-ME-ETAPA9-SMS-APDATA.txt
+
+SQL
+- Nenhum SQL nesta etapa.
+
+TESTE RECOMENDADO
+1. Entrar como SMS e confirmar que o menu exibe Dashboard, Solicitacoes, Auditoria, Documentos e Biometria.
+2. Confirmar que "Retiradas" nao aparece no menu do SMS.
+3. Abrir Solicitacoes > Historico e acessar uma solicitacao concluida; o link para a retirada deve continuar funcionando.
+4. Entrar como Almoxarife e confirmar que "Retiradas" continua no menu.

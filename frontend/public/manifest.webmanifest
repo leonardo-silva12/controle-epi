@@ -1,0 +1,15 @@
+{
+  "name": "Central de Aceites MCM",
+  "short_name": "Aceites MCM",
+  "start_url": "/retiradas",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff4b00",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

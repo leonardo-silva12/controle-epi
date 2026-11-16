@@ -1,0 +1,21 @@
+ETAPA 8 - NOME AUTOMATICO DO PDF DA FICHA DE EPI
+
+Ajuste realizado:
+- O nome sugerido ao usar "Imprimir / Salvar em PDF" passa a usar o colaborador, R.E. e data da emissao.
+- Exemplo: FICHA_EPI_ADRIANO_SOUZA_LIMA_RE10234_20261002.pdf
+- A alteracao tambem se aplica ao comprovante individual, usando o prefixo COMPROVANTE_EPI.
+- O titulo temporario usado pelo navegador so e restaurado depois que a janela de impressao for encerrada, evitando que o nome padrao do site volte antes de o navegador montar o nome do arquivo.
+
+Arquivos alterados:
+- src/lib/documentos-auditaveis.ts
+- src/routes/_authenticated/documentos.emitidos.$documentoId.tsx
+
+Banco de dados:
+- Nenhuma alteracao.
+- Nao ha SQL para executar nesta etapa.
+
+Teste:
+1. Abrir uma emissao em Documentos > Emissoes recentes.
+2. Clicar em "Imprimir / Salvar em PDF".
+3. Selecionar "Salvar como PDF".
+4. Conferir se o nome sugerido segue o padrao acima.

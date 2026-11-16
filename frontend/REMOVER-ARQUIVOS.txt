@@ -1,0 +1,4 @@
+Depois de copiar este ajuste para a branch, excluir manualmente:
+src/components/assinatura-canvas.tsx
+
+O componente deixou de ser usado no novo fluxo. Os arquivos e registros historicos de assinatura permanecem preservados no banco/storage e continuam visiveis na Auditoria quando aplicavel.

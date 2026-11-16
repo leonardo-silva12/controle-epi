@@ -1,0 +1,322 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — Central de EPIs MCM
+ * Laranja MCM #ff4b00, cinza escuro #4a4a4a, cinza claro #eaeaea, branco.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-dialog-overlay: var(--dialog-overlay);
+  --color-brand-surface: var(--brand-surface);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-doc-paper: var(--doc-paper);
+  --color-doc-ink: var(--doc-ink);
+  --color-doc-ink-2: var(--doc-ink-2);
+  --color-doc-muted: var(--doc-muted);
+  --color-doc-line: var(--doc-line);
+  --color-doc-head: var(--doc-head);
+  --color-doc-surface: var(--doc-surface);
+  --color-doc-brand: var(--doc-brand);
+  --color-doc-physical: var(--doc-physical);
+  --color-doc-physical-bg: var(--doc-physical-bg);
+  --color-doc-digital: var(--doc-digital);
+  --color-doc-digital-bg: var(--doc-digital-bg);
+  --shadow-panel: 0 1px 2px oklch(0.29 0 0 / 0.06), 0 8px 24px oklch(0.29 0 0 / 0.05);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.38 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.38 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.38 0 0);
+  --primary: oklch(0.59 0.22 36.5);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.938 0 0);
+  --secondary-foreground: oklch(0.38 0 0);
+  --muted: oklch(0.963 0 0);
+  --muted-foreground: oklch(0.56 0 0);
+  --accent: oklch(0.963 0.03 40);
+  --accent-foreground: oklch(0.38 0 0);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.55 0.13 150);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.72 0.15 75);
+  --warning-foreground: oklch(0.28 0 0);
+  --border: oklch(0.938 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.633 0.234 36.5);
+  --dialog-overlay: oklch(0 0 0 / 80%);
+  --brand-surface: oklch(1 0 0);
+  --sidebar: oklch(0.99 0 0);
+  --sidebar-foreground: oklch(0.38 0 0);
+  --sidebar-primary: oklch(0.633 0.234 36.5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.963 0 0);
+  --sidebar-accent-foreground: oklch(0.38 0 0);
+  --sidebar-border: oklch(0.938 0 0);
+  --sidebar-ring: oklch(0.633 0.234 36.5);
+}
+
+.dark {
+  --background: oklch(0.24 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.28 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.28 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.68 0.22 37);
+  --primary-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.33 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.33 0 0);
+  --muted-foreground: oklch(0.75 0 0);
+  --accent: oklch(0.35 0.04 40);
+  --accent-foreground: oklch(0.96 0 0);
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.6 0.13 150);
+  --success-foreground: oklch(0.2 0 0);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.2 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.68 0.22 37);
+  --sidebar: oklch(0.28 0 0);
+  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar-primary: oklch(0.68 0.22 37);
+  --sidebar-primary-foreground: oklch(0.2 0 0);
+  --sidebar-accent: oklch(0.33 0 0);
+  --sidebar-accent-foreground: oklch(0.96 0 0);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.68 0.22 37);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):not(.print-document *):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Paper palette for issued EPI documents: fixed neutrals, independent of light/dark theme. */
+.print-document {
+  --doc-paper: #ffffff;
+  --doc-ink: #333333;
+  --doc-ink-2: #555555;
+  --doc-muted: #666666;
+  --doc-line: #dddddd;
+  --doc-head: #f0f0f0;
+  --doc-surface: #fafafa;
+  --doc-brand: #ff4b00;
+  --doc-physical: #9a3412;
+  --doc-physical-bg: #fff7ed;
+  --doc-digital: #2f7d45;
+  --doc-digital-bg: #edf7ef;
+  color-scheme: light;
+}
+
+.print-document .font-mono {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.print-document .grid > div {
+  min-width: 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .app-shell-header,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-document {
+    width: 100% !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-document .doc-table-wrap {
+    overflow: visible !important;
+  }
+
+  .print-document table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .print-document th,
+  .print-document td {
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+
+  .print-document table:has(th:nth-child(7)) {
+    table-layout: fixed;
+  }
+
+  .print-document table:has(th:nth-child(7)) th:nth-child(1) { width: 10%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(2) { width: 10%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(3) { width: 28%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(4) { width: 9%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(5) { width: 7%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(6) { width: 18%; }
+  .print-document table:has(th:nth-child(7)) th:nth-child(7) { width: 18%; }
+
+  .print-document header {
+    padding: 12px 16px;
+  }
+
+  .print-document .p-4 {
+    padding: 10px;
+  }
+
+  .print-document .mt-5 {
+    margin-top: 12px;
+  }
+
+  .print-document .h-32 {
+    height: 90px;
+  }
+
+  .print-document header > div:first-child {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .print-document header > .grid,
+  .print-document > div > section:first-child.grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .print-document > div {
+    padding: 12px 16px;
+  }
+
+  .print-document .text-sm {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .print-document .space-y-6 > :not(:last-child) {
+    margin-block-end: 12px;
+  }
+
+  .print-document section > .mb-3.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .print-document section > .mt-4.grid {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+
+  .print-document section > .gap-3.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .print-document h2 {
+    break-after: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

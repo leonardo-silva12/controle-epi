@@ -1,0 +1,21 @@
+ETAPA 5 - VALE DESCONTO: PDF + E-MAIL REAL
+
+1) Aplique a migration:
+   supabase/migrations/20261002220000_etapa5_email_real_vale_desconto.sql
+
+2) Faça deploy da Edge Function:
+   supabase/functions/enviar-vale-desconto
+
+3) Configure os segredos da Edge Function:
+   RESEND_API_KEY=re_...
+   VALE_EMAIL_FROM=Central de EPIs MCM <epis@dominio-verificado.com.br>
+   VALE_EMAIL_REPLY_TO=opcional@dominio.com.br
+
+4) Atualize o Preview com Ctrl+F5.
+
+5) Teste com um Vale não abonado em PENDENTE_ENVIO ou crie um Vale novo.
+   - Ao escolher Não abonar, o sistema tenta enviar automaticamente.
+   - Em caso de erro, aparece Reenviar e-mail.
+   - Visualizar Vale PDF abre uma URL assinada temporária do arquivo privado.
+
+OBS.: O VD-000002 usado no teste anterior foi marcado como ENVIADO por SQL de simulação. Para testar o transporte real, prefira um Vale novo ou redefina aquele encaminhamento de teste para PENDENTE_ENVIO.

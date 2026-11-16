@@ -1,0 +1,23 @@
+ETAPA 7 - CONSULTA OFFLINE DO ALMOXARIFE EM MODAL
+
+Problema corrigido:
+- As entregas preparadas apareciam sem internet, mas o botão "Ver offline" navegava para /retiradas/:id.
+- No preview do Lovable, essa navegação falhava sem conexão.
+
+Correção:
+- "Ver offline" agora abre um modal na própria tela de Solicitações.
+- O modal usa somente o snapshot salvo no IndexedDB do dispositivo.
+- Nenhuma consulta ao Supabase é feita para abrir os dados offline.
+- O modal exibe solicitação, colaborador, R.E., função, obra, data, EPIs, código, CA, quantidade, motivo, periodicidade e observação.
+- A tela deixa explícito que o modo offline é somente consulta.
+- Biometria, aceite, conclusão e alterações continuam exigindo internet.
+
+Banco de dados:
+- Nenhum SQL novo é necessário nesta etapa.
+
+Teste:
+1. Almoxarife online: iniciar uma entrega e confirmar "Offline preparado".
+2. Desligar a internet.
+3. Permanecer/voltar à tela Solicitações já carregada no navegador.
+4. Clicar "Ver offline".
+5. Confirmar que o modal abre e mostra os dados sem tentar navegar para outra rota.

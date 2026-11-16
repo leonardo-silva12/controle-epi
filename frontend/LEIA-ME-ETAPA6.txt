@@ -1,0 +1,46 @@
+CENTRAL DE EPIs MCM - ETAPA 6
+Devolver ao TST + correcoes do build deixadas pelo Lovable
+
+BASE
+- Esta versao foi criada diretamente sobre o ZIP mais recente da branch solicitacoes-contingencia enviado em 02/10/2026.
+- A Edge Function enviar-vale-desconto permanece no projeto, mas o envio real de e-mail pode ficar para a TI.
+
+NOVO FLUXO
+1. Almoxarife abre uma solicitacao ainda nao atendida.
+2. Pode escolher Devolver ao TST.
+3. Informa o motivo; para Outro, a observacao e obrigatoria.
+4. A solicitacao muda para DEVOLVIDA_TST e sai da fila do Almoxarife.
+5. O TST visualiza motivo/data e pode Corrigir e reenviar ou Cancelar.
+6. Ao salvar a correcao, a mesma solicitacao retorna para PENDENTE e mantem o mesmo numero.
+7. Cada devolucao/reenvido fica registrado em solicitacao_epi_eventos.
+
+IMPORTANTE
+- Sem estoque continua sendo um fluxo separado.
+- Depois de EM_ATENDIMENTO, o Almoxarife nao pode devolver a solicitacao.
+- O Almoxarife continua sem botao de Cancelar solicitacao.
+
+MIGRATION NOVA
+supabase/migrations/20261002233000_etapa6_devolver_ao_tst.sql
+
+CORRECOES TECNICAS INCLUIDAS
+- Corrigidos retornos sem chaves que haviam sido gravados pelo ultimo ajuste do Lovable e faziam salvar solicitacoes/documentos parar antes da hora.
+- Corrigidos argumentos opcionais enviados explicitamente como undefined, incompatíveis com exactOptionalPropertyTypes.
+- Mantidas as correcoes recentes do Lovable e a Edge Function ja publicada.
+
+TESTE MINIMO
+A) Almoxarife
+- abrir solicitacao PENDENTE;
+- clicar Devolver ao TST;
+- escolher EPI divergente e confirmar;
+- confirmar que a solicitacao some da fila do Almoxarife.
+
+B) TST
+- abrir Pendentes;
+- localizar a solicitacao com status Devolvida ao TST;
+- conferir motivo/data;
+- clicar Corrigir e reenviar;
+- salvar;
+- confirmar que volta para Aguardando almoxarifado com o mesmo numero.
+
+C) Almoxarife
+- confirmar que a solicitacao reapareceu na fila e pode seguir normalmente para atendimento.

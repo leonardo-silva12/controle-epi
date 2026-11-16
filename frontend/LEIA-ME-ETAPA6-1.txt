@@ -1,0 +1,23 @@
+ETAPA 6.1 - TST PODE TRATAR DEVOLUCAO DA MESMA OBRA
+
+Problema corrigido:
+- A solicitacao devolvida aparecia para o TST da obra, mas os botoes "Corrigir e reenviar" e "Cancelar" so apareciam para o TST que havia criado originalmente a solicitacao.
+- O backend tambem bloqueava outro TST da mesma obra.
+
+Correcao:
+- Qualquer TST com acesso a obra pode corrigir/reenviar ou cancelar a solicitacao devolvida.
+- A seguranca continua limitada ao vinculo da obra por public.pode_solicitar_epi().
+- SMS/QSMS_ADMIN continua com acesso administrativo.
+
+Arquivos alterados:
+- src/routes/_authenticated/solicitacoes.tsx
+- supabase/migrations/20261002234500_etapa6_1_tst_mesma_obra.sql
+
+Aplicacao:
+1. Rodar no Supabase o SQL da migration 20261002234500_etapa6_1_tst_mesma_obra.sql.
+2. Publicar/sincronizar o frontend atualizado.
+3. Atualizar a pagina com Ctrl+Shift+R.
+4. Testar novamente a solicitacao devolvida no perfil TST.
+
+Resultado esperado:
+- Na linha com status "Devolvida ao TST" aparecem "Corrigir e reenviar" e "Cancelar".
